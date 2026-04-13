@@ -19,6 +19,9 @@ pcb_thickness = 1.57;
 nbays = 3;
 bays_front_offset = 45;
 
+// Front
+cover_thickness = 3;
+
 // Mainboard standoff
 mainboard_standoff = 5;
 
