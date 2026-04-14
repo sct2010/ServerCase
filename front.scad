@@ -63,6 +63,8 @@ module front_mount_cutout() {
         cylinder(front_magnet_thickness, d=front_magnet_diameter);
     translate([0, front_alignment_spacing/2, -tolerance])
         cylinder(front_magnet_thickness, d=front_magnet_diameter);
+    translate([0, 0, -cover_thickness/2])
+        rotate([-180, 0, 0]) control_unit_cutout();
 }
 
 module front_panel_half() {
@@ -126,11 +128,6 @@ module front_panel_half() {
                 // button cutout
                 translate([case_wall+front_alignment_width/2, case_wall+front_alignment_length/2, -cover_thickness/2])
                     rotate([-180, 0, 0]) control_unit_cutout();
-                //
-                /*translate([case_wall+front_alignment_width/2, case_wall+front_alignment_length/2, 0]) {
-                    translate([-front_panel_center_width/2+front_panel_center_wall, -front_panel_center_length/2+front_panel_center_wall, -cover_thickness-tolerance])
-                        rounded_square(front_panel_center_width-2*front_panel_center_wall, front_panel_center_length-2*front_panel_center_wall, front_panel_center_height+front_alignment_height+cover_thickness+4*tolerance, 3);
-                }*/
             }
         }
         // Fan
